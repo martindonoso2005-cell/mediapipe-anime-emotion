@@ -9,6 +9,16 @@
 
 ---
 
+## Objetivos
+- Crear una **interfaz natural** (NUI) que se controle solo con el rostro, las manos y el cuerpo.
+- Usar los modelos de **MediaPipe** en el navegador para detectar emociones, dedos y posturas en tiempo real.
+- Responder a cada gesto con retroalimentación visual (efectos anime) y sonora (notas musicales).
+
+## Público y contexto de uso
+Grupos de amigos, estudiantes o visitantes de una feria que se ponen frente a una pantalla con cámara para jugar con sus caras y manos. Funciona con varias personas a la vez (hasta 5 rostros y 3 cuerpos), en un computador con buena luz.
+
+---
+
 ## Descripción
 Interfaz natural que se controla con el cuerpo frente a la cámara, sin mouse ni teclado. Usa MediaPipe en el navegador para seguir rostros, manos y cuerpo en tiempo real y responde con efectos gráficos estilo anime y sonido:
 
@@ -46,6 +56,25 @@ Todo se procesa en el navegador: el video de la cámara no se envía a ningún s
 - **Canvas 2D** para dibujar los efectos y los esqueletos sobre el video.
 - **Web Audio API** para el sintetizador de las notas (piano suave o synth cálido).
 - **Tailwind CSS** y **Lucide** para la interfaz.
+
+## Proceso y decisiones de diseño
+1. **Rostro:** se usaron los *blendshapes* del Face Landmarker para medir el ceño fruncido y la sonrisa, y se dibujaron efectos anime (vena de enojo, ojos de estrella) en la posición de la cabeza.
+2. **Calibración:** como cada cara relajada es distinta, se agregó **Calibrar Neutral** y deslizadores de sensibilidad, para que el efecto no se active solo.
+3. **Manos con música:** contar los dedos levantados y asignar una nota de la escala (DO a SOL), para que el gesto se escuche.
+4. **Cuerpo completo:** se sumó el Pose Landmarker para reconocer posturas cuando la persona se aleja.
+5. **Pruebas sin cámara:** botones **Probar Enojo** y **Probar Estrellas** para revisar los efectos aunque la detección falle por la luz.
+6. **Privacidad:** todo se procesa en el navegador y el video no sale del computador.
+
+![Portada](portada.jpg)
+
+## Instalación local
+La cámara exige HTTPS o `localhost`. Descarga el repositorio y ejecuta:
+```bash
+python -m http.server 8000
+```
+Luego abre http://localhost:8000 en Chrome o Edge.
+
+---
 
 ## Contenido del repositorio
 ```
